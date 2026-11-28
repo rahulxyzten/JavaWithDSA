@@ -43,9 +43,9 @@ All the values of coins are unique.
 
 public class P3CoinChangeII {
     public static void main(String[] args) {
-        int[] conins = {1, 2, 5};
+        int[] coins = {1, 2, 5};
         int amount = 5;
-        System.out.println(change(amount, conins));
+        System.out.println(change(amount, coins));
     }
 
     // Optimal Approach (Top Down Approach)
@@ -74,4 +74,24 @@ public class P3CoinChangeII {
 
         return dp[n][amount];
     }
+
+
+    // Brute Force Approach (Recursive Approach)
+    // T(C) = O(2^(n + amount))
+    // S(C) = O(n + amount), recursive stack
+//    public static int change(int amount, int[] coins) {
+//        return solve(coins.length, coins, amount);
+//    }
+//
+//    public static int solve(int n, int[] coins, int amount) {
+//        if (amount == 0) return 1;
+//        if (amount < 0 || n == 0) return 0;
+//
+//        int pick = 0;
+//        if (coins[n - 1] <= amount) pick = solve(n, coins, amount - coins[n - 1]);
+//
+//        int notPick = solve(n - 1, coins, amount);
+//
+//        return pick + notPick;
+//    }
 }
