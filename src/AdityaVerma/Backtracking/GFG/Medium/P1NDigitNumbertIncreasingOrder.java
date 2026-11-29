@@ -41,11 +41,10 @@ public class P1NDigitNumbertIncreasingOrder {
         System.out.println(increasingNumbers(2));
     }
 
-    // T(C) = O(9^N * N)
-    // Total number of node => O(9^N)
-    // Work done by a node => Contracting the integer from ArrayList takes O(N)
-    // S(C) = O(9^N) + O(N) = O(9^N)
-    // Total number of integer in ArrayList +  recursion stack (depth of the recursion)
+    // Optimal Approach
+    // T(C) = O(C(9, n) * n)
+    //      = possible combinations of choosing n numbers from 1...9 * work done by node (copying op to result)
+    // S(C) = O(C(9, n)) {result} +  O(n) {recursion stack} + O(n) {op}
     public static ArrayList<Integer> increasingNumbers(int n) {
         ArrayList<Integer> result = new ArrayList<>();
         if (n == 1) {
