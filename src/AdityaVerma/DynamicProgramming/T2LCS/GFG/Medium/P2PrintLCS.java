@@ -57,8 +57,8 @@ public class P2PrintLCS {
 
 
     // Optimal Approach (Top-Down Approach)
-    // T(C) = O(n * m)
-    // S(C) = O(n * m) + O(min(n,m))
+    // T(C) = O(n * m) + O(n + m) + O(min(n,m)) == O(n * m)
+    // S(C) = O(n * m) + O(min(n,m)) == O(n * m)
     public static String findLCS(int n, int m, String s1, String s2) {
         int[][] dp = new int[n + 1][m + 1];
         // Initialization is not required because int matrix default value is 0
