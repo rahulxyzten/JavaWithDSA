@@ -42,6 +42,7 @@ public class P1MatrixChainMultiplication {
                 memo[i][j] = -1;
             }
         }
+
         return solve(arr, 1, n - 1, memo);
     }
 
