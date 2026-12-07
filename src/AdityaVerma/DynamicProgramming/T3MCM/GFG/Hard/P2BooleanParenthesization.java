@@ -30,6 +30,10 @@ public class P2BooleanParenthesization {
         System.out.println(countWays(s));
     }
 
+    // Optimal Approach (Top-Down Approach)
+    // Because the below Optimal Approach not passed all the Test cases
+
+
 
     // Optimal Approach (Memoized Approach)
     // T(C) = O(n^2 * n) == O(n^3)
@@ -47,11 +51,11 @@ public class P2BooleanParenthesization {
             else return (s.charAt(i) == 'F') ? 1 : 0;
         }
         StringBuilder temp = new StringBuilder();
-        temp.append(Integer.toString(i));
+        temp.append(i);
         temp.append(" ");
-        temp.append(Integer.toString(j));
+        temp.append(j);
         temp.append(" ");
-        temp.append(Boolean.toString(isTure));
+        temp.append(isTure);
         if (mpp.containsKey(temp.toString())) return mpp.get(temp.toString());
 
         int ans = 0;
