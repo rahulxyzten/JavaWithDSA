@@ -30,7 +30,8 @@ public class P3ScrambledString {
 
 
     // Optimal Approach (Memoized Approach)
-    // T(C) = O(n^4 * n) == O(n^4)
+    // T(C) = O(n^2) * O(n * n) == O(n^4)
+    // Total number of node * work done by a node = O(n^2) * O(n * n)
     // S(C) = O(n * n * n) + O(n), {Recursive Stack) == O(n^3)
     public static boolean isScramble(String s1, String s2) {
         if (s1.isEmpty() && s2.isEmpty()) return true;
