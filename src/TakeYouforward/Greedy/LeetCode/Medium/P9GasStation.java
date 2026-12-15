@@ -66,6 +66,8 @@ public class P9GasStation {
         int n = gas.length;
         int totGas = 0, totCost = 0;
         int total = 0, result = 0;
+        // See the result start from 0 not from -1
+        // Because the index 0 is also valid possible ans
 
         for (int i = 0; i < n; i++) {
             totGas += gas[i];
@@ -78,10 +80,7 @@ public class P9GasStation {
             }
         }
 
-        if (totGas < totCost) {
-            return -1;
-        }
-
+        if (totGas < totCost) return -1;
         return result;
     }
 
@@ -126,7 +125,6 @@ public class P9GasStation {
 //                if (tank < 0) break;
 //                j = (j + 1) % n;
 //            }
-//
 //            if (j == i) return i;
 //        }
 //
