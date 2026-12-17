@@ -35,40 +35,72 @@ Note: This question is the same as 1296: https://leetcode.com/problems/divide-ar
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class P10HandStraights {
     public static void main(String[] args) {
-
+//        int[] hand = {1, 2, 3, 6, 2, 3, 4, 7, 8};
+//        int groupSize = 3;
+        int[] hand = {1, 2, 3, 4, 5};
+        int groupSize = 4;
+        System.out.println(isNStraightHand(hand, groupSize));
     }
 
-    // Using HashMap
-    // T(C) = O(n) + O(n^2)
+    // Optimal Approach (Using TreeMap)
+    // T(C) = O(nlogn) + O(nlogn) == O(nlogn)
     // S(C) = O(n)
-    public boolean isNStraightHand(int[] hand, int groupSize) {
+    public static boolean isNStraightHand(int[] hand, int groupSize) {
         if (hand.length % groupSize != 0) return false;
 
-        Map<Integer, Integer> mpp = new HashMap<>();
+        TreeMap<Integer, Integer> tMap = new TreeMap<>();
+        // O(nlogn)
         for (int num : hand) {
-            mpp.put(num, mpp.getOrDefault(num, 0) + 1);
+            tMap.put(num, tMap.getOrDefault(num, 0) + 1);
         }
 
-        for (int num : hand) {
-            int start = num;
-            while (mpp.getOrDefault(start - 1, 0) > 0) start--;
-
-            while (start <= num) {
-                while (mpp.getOrDefault(start, 0) > 0) {
-                    for (int i = start; i < start + groupSize; i++) {
-                        if (mpp.getOrDefault(i, 0) == 0) return false;
-                        mpp.put(i, mpp.get(i) - 1);
-                    }
-                }
-                start++;
+        // O(nlogn)
+        while (!tMap.isEmpty()) {
+            int start = tMap.firstKey();
+            for (int i = 0; i < groupSize; i++) {
+                int card = start + i;
+                if (!tMap.containsKey(card)) return false;
+                int frequency = tMap.get(card);
+                if (frequency == 1) tMap.remove(card);
+                else tMap.put(card, frequency - 1);
             }
         }
 
         return true;
     }
+
+    // Using HashMap
+    // T(C) = O(n) + O(n^2)
+    // S(C) = O(n)
+//    public boolean isNStraightHand(int[] hand, int groupSize) {
+//        if (hand.length % groupSize != 0) return false;
+//
+//        Map<Integer, Integer> mpp = new HashMap<>();
+//        for (int num : hand) {
+//            mpp.put(num, mpp.getOrDefault(num, 0) + 1);
+//        }
+//
+//        for (int num : hand) {
+//            int start = num;
+//            while (mpp.getOrDefault(start - 1, 0) > 0) start--;
+//
+//            while (start <= num) {
+//                while (mpp.getOrDefault(start, 0) > 0) {
+//                    for (int i = start; i < start + groupSize; i++) {
+//                        if (mpp.getOrDefault(i, 0) == 0) return false;
+//                        mpp.put(i, mpp.get(i) - 1);
+//                    }
+//                }
+//                start++;
+//            }
+//        }
+//
+//        return true;
+//    }
 
 
     // Using Sorting
