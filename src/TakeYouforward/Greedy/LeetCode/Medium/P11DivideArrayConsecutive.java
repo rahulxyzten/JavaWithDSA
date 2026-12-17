@@ -35,37 +35,61 @@ Constraints:
 Note: This question is the same as 846: https://leetcode.com/problems/hand-of-straights/
  */
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class P11DivideArrayConsecutive {
     public static void main(String[] args) {
 
     }
 
-    // Using Sorting
-    // T(C) = O(n) + O(nlogn) + O(n)
+
+    // Optimal Approach (Using TreeMap)
+    // T(C) = O(nlogn) + O(nlogn) == O(nlogn)
     // S(C) = O(n)
     public boolean isPossibleDivide(int[] nums, int k) {
         if (nums.length % k != 0) return false;
 
-        Map<Integer, Integer> mpp = new HashMap<>();
+        TreeMap<Integer, Integer> tMap = new TreeMap<>();
         for (int num : nums) {
-            mpp.put(num, mpp.getOrDefault(num, 0) + 1);
+            tMap.put(num, tMap.getOrDefault(num, 0) + 1);
         }
 
-        Arrays.sort(nums);
-        for (int num : nums) {
-            if (mpp.get(num) > 0) {
-                for (int i = num; i < num + k; i++) {
-                    if (mpp.getOrDefault(i, 0) == 0) return false;
-                    mpp.put(i, mpp.get(i) - 1);
-                }
+        while (!tMap.isEmpty()) {
+            int start = tMap.firstKey();
+            for (int i = 0; i < k; i++) {
+                int card = start + i;
+                if (!tMap.containsKey(card)) return false;
+                int frequency = tMap.get(card);
+                if (frequency == 1) tMap.remove(card);
+                else tMap.put(card, frequency - 1);
             }
         }
 
         return true;
     }
+
+
+    // Using Sorting
+    // T(C) = O(n) + O(nlogn) + O(n)
+    // S(C) = O(n)
+//    public boolean isPossibleDivide(int[] nums, int k) {
+//        if (nums.length % k != 0) return false;
+//
+//        Map<Integer, Integer> mpp = new HashMap<>();
+//        for (int num : nums) {
+//            mpp.put(num, mpp.getOrDefault(num, 0) + 1);
+//        }
+//
+//        Arrays.sort(nums);
+//        for (int num : nums) {
+//            if (mpp.get(num) > 0) {
+//                for (int i = num; i < num + k; i++) {
+//                    if (mpp.getOrDefault(i, 0) == 0) return false;
+//                    mpp.put(i, mpp.get(i) - 1);
+//                }
+//            }
+//        }
+//
+//        return true;
+//    }
 }
