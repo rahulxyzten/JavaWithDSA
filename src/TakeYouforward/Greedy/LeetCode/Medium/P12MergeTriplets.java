@@ -40,6 +40,8 @@ triplets[i].length == target.length == 3
 1 <= ai, bi, ci, x, y, z <= 1000
  */
 
+import java.util.Arrays;
+
 public class P12MergeTriplets {
     public static void main(String[] args) {
         int[][] triplets = {{2, 5, 3}, {1, 8, 4}, {1, 7, 5}};
@@ -47,25 +49,24 @@ public class P12MergeTriplets {
         System.out.println(mergeTriplets(triplets, target));
     }
 
+    // Brute Force Approach (Using Recursion)
     public static boolean mergeTriplets(int[][] triplets, int[] target) {
-        int[] ans = new int[3];
-
-        for (int[] trip : triplets) {
-            if (isValid(trip, target)) {
-                if (trip[0] == target[0]) ans[0] = trip[0];
-                if (trip[1] == target[1]) ans[1] = trip[1];
-                if (trip[2] == target[2]) ans[2] = trip[2];
-                if (isFound(ans)) return true;
-            }
+        int n = triplets.length;
+        for (int i = 0; i < n; i++) {
+            boolean result = isPossible(triplets, target, triplets[i], i, n);
+            if (result) return true;
         }
+
         return false;
     }
 
-    public static boolean isValid(int[] trip, int[] target) {
-        return trip[0] <= target[0] && trip[1] <= target[1] && trip[2] <= target[2];
-    }
+    public static boolean isPossible(int[][] triplets, int[] target, int[] curr, int i, int n) {
+        if (Arrays.equals(target, curr)) return true;
+        if (i == n - 1) return false;
+        for (int j = 0; j < 3; j++) {
+            curr[j] = Math.max(curr[j], triplets[i + 1][j]);
+        }
 
-    public static boolean isFound(int[] ans) {
-        return ans[0] > 0 && ans[1] > 0 && ans[2] > 0;
+        return isPossible(triplets, target, curr, i + 1, n);
     }
 }
