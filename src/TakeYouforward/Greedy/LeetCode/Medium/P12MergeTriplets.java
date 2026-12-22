@@ -44,29 +44,40 @@ import java.util.Arrays;
 
 public class P12MergeTriplets {
     public static void main(String[] args) {
-        int[][] triplets = {{2, 5, 3}, {1, 8, 4}, {1, 7, 5}};
-        int[] target = {2, 7, 5};
+//        int[][] triplets = {{2, 5, 3}, {1, 8, 4}, {1, 7, 5}};
+//        int[] target = {2, 7, 5};
+//        int[][] triplets = new int[][]{{3, 4, 5}, {4, 5, 6}};
+//        int[] target = new int[]{3, 2, 5};
+        int[][] triplets = new int[][]{{2, 5, 3}, {2, 3, 4}, {1, 2, 5}, {5, 2, 3}};
+        int[] target = new int[]{5, 5, 5};
         System.out.println(mergeTriplets(triplets, target));
     }
 
     // Brute Force Approach (Using Recursion)
+    // T(C) = O(2^n)
+    // total number of node => 2^n
+    // work done by a node => O(3) {cloning, merging triplets}
+    // S(C) = O(n), {Recursive Stack}
     public static boolean mergeTriplets(int[][] triplets, int[] target) {
         int n = triplets.length;
-        for (int i = 0; i < n; i++) {
-            boolean result = isPossible(triplets, target, triplets[i], i, n);
-            if (result) return true;
-        }
-
-        return false;
+        int[] curr = {0, 0, 0};
+        return isPossible(triplets, target, curr, 0, n);
     }
 
     public static boolean isPossible(int[][] triplets, int[] target, int[] curr, int i, int n) {
         if (Arrays.equals(target, curr)) return true;
-        if (i == n - 1) return false;
-        for (int j = 0; j < 3; j++) {
-            curr[j] = Math.max(curr[j], triplets[i + 1][j]);
-        }
+        if (i == n) return false;
 
-        return isPossible(triplets, target, curr, i + 1, n);
+        // Not Take
+        boolean notTake = isPossible(triplets, target, curr, i + 1, n);
+
+        // Take
+        int[] merged = curr.clone();
+        for (int j = 0; j < 3; j++) {
+            merged[j] = Math.max(merged[j], triplets[i][j]);
+        }
+        boolean take = isPossible(triplets, target, merged, i + 1, n);
+
+        return notTake || take;
     }
 }
