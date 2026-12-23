@@ -53,31 +53,49 @@ public class P12MergeTriplets {
         System.out.println(mergeTriplets(triplets, target));
     }
 
+
+    // Optimal Force Approach (Greedy)
+    // T(C) = O(n)
+    // S(C) = O(1)
+    public static boolean mergeTriplets(int[][] triplets, int[] target) {
+        boolean x = false, y = false, z = false;
+        for (int[] t : triplets) {
+            x |= (t[0] == target[0] && t[1] <= target[1] && t[2] <= target[2]);
+            y |= (t[0] <= target[0] && t[1] == target[1] && t[2] <= target[2]);
+            z |= (t[0] <= target[0] && t[1] <= target[1] && t[2] == target[2]);
+            if (x && y && z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
     // Brute Force Approach (Using Recursion)
     // T(C) = O(2^n)
     // total number of node => 2^n
     // work done by a node => O(3) {cloning, merging triplets}
     // S(C) = O(n), {Recursive Stack}
-    public static boolean mergeTriplets(int[][] triplets, int[] target) {
-        int n = triplets.length;
-        int[] curr = {0, 0, 0};
-        return isPossible(triplets, target, curr, 0, n);
-    }
-
-    public static boolean isPossible(int[][] triplets, int[] target, int[] curr, int i, int n) {
-        if (Arrays.equals(target, curr)) return true;
-        if (i == n) return false;
-
-        // Not Take
-        boolean notTake = isPossible(triplets, target, curr, i + 1, n);
-
-        // Take
-        int[] merged = curr.clone();
-        for (int j = 0; j < 3; j++) {
-            merged[j] = Math.max(merged[j], triplets[i][j]);
-        }
-        boolean take = isPossible(triplets, target, merged, i + 1, n);
-
-        return notTake || take;
-    }
+//    public static boolean mergeTriplets(int[][] triplets, int[] target) {
+//        int n = triplets.length;
+//        int[] curr = {0, 0, 0};
+//        return isPossible(triplets, target, curr, 0, n);
+//    }
+//
+//    public static boolean isPossible(int[][] triplets, int[] target, int[] curr, int i, int n) {
+//        if (Arrays.equals(target, curr)) return true;
+//        if (i == n) return false;
+//
+//        // Not Take
+//        boolean notTake = isPossible(triplets, target, curr, i + 1, n);
+//
+//        // Take
+//        int[] merged = curr.clone();
+//        for (int j = 0; j < 3; j++) {
+//            merged[j] = Math.max(merged[j], triplets[i][j]);
+//        }
+//        boolean take = isPossible(triplets, target, merged, i + 1, n);
+//
+//        return notTake || take;
+//    }
 }
