@@ -59,14 +59,22 @@ public class P12MergeTriplets {
     // S(C) = O(1)
     public static boolean mergeTriplets(int[][] triplets, int[] target) {
         boolean x = false, y = false, z = false;
-        for (int[] t : triplets) {
-            x |= (t[0] == target[0] && t[1] <= target[1] && t[2] <= target[2]);
-            y |= (t[0] <= target[0] && t[1] == target[1] && t[2] <= target[2]);
-            z |= (t[0] <= target[0] && t[1] <= target[1] && t[2] == target[2]);
-            if (x && y && z) {
-                return true;
+
+        for (int[] triplet : triplets) {
+            if (!x) {
+                if (target[0] == triplet[0] && triplet[1] <= target[1] && triplet[2] <= target[2]) x = true;
             }
+            if (!y) {
+                if (target[1] == triplet[1] && triplet[0] <= target[0] && triplet[2] <= target[2]) y = true;
+
+            }
+            if (!z) {
+                if (target[2] == triplet[2] && triplet[0] <= target[0] && triplet[1] <= target[1]) z = true;
+            }
+
+            if (x & y & z) return true;
         }
+
         return false;
     }
 
