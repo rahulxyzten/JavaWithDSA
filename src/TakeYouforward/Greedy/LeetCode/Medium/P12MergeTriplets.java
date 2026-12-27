@@ -62,14 +62,14 @@ public class P12MergeTriplets {
 
         for (int[] triplet : triplets) {
             if (!x) {
-                if (target[0] == triplet[0] && triplet[1] <= target[1] && triplet[2] <= target[2]) x = true;
+                if (triplet[0] == target[0] && triplet[1] <= target[1] && triplet[2] <= target[2]) x = true;
             }
             if (!y) {
-                if (target[1] == triplet[1] && triplet[0] <= target[0] && triplet[2] <= target[2]) y = true;
+                if (triplet[1] == target[1] && triplet[0] <= target[0] && triplet[2] <= target[2]) y = true;
 
             }
             if (!z) {
-                if (target[2] == triplet[2] && triplet[0] <= target[0] && triplet[1] <= target[1]) z = true;
+                if (triplet[2] == target[2] && triplet[0] <= target[0] && triplet[1] <= target[1]) z = true;
             }
 
             if (x & y & z) return true;
