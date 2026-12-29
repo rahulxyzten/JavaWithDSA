@@ -47,54 +47,31 @@ public class P2SubsetSumBoolean {
         System.out.println(isSubsetPresent(n, k, a));
     }
 
-    //This is the good code for small input, but it is shows Time Limit exceed for big input like
+    // This code is good for small input, but it is shows Time Limit exceed for big input
+    // Because it's a DP problem
     //        int n = 94, k = 84;
     //       int[] a = {22, 17, 19, 46, 48, 27, 22, 39, 20, 13, 18, 50, 36, 45, 4, 12, 23, 34, 24, 15, 42, 12, 4, 19, 48, 45, 13, 8, 38, 10, 24, 42, 30, 29, 17, 36, 41, 43, 39, 7, 41, 43, 15, 49, 47, 6, 41, 30, 21, 1, 7, 2, 44, 49, 30, 24, 35, 5, 7, 41, 17, 27, 32, 9, 45, 40, 27, 24, 38, 39, 19, 33, 30, 42, 34, 16, 40, 9, 5, 31, 28, 7, 24, 37, 22, 46, 25, 23, 21, 30, 28, 24, 48, 13};
-    //So for this problem do th code in Dynamic Programing concept which is good for big output
-    //and also the problem is DP problem
+
 
     // T(C) = O(2^N)
     // total number of node O(2^N)
     // work done by a node => O(1)
     // S(C) = O(N)
     // recursion stack (depth of the recursion)
-
-    // Improvisation (avoiding unnecessary recursion)
     public static boolean isSubsetPresent(int n, int k, int[] a) {
-
-        return solve(a, n, 0, k);
-    }
-
-    public static boolean solve(int[] a, int n, int i, int k) {
         if (k == 0) {
             return true;
         }
-        if (k < 0) {
+        if (k < 0 || n == 0) {
             return false;
         }
-        if (i == n) return false;
 
-        boolean b1 = solve(a, n, i + 1, k);
-        boolean b2 = solve(a, n, i + 1, k - a[i]);
+        boolean peak = false;
+        if (a[n - 1] <= k) {
+            peak = isSubsetPresent(n - 1, k - a[n - 1], a);
+        }
 
-        return b1 || b2;
+        boolean notPeak = isSubsetPresent(n - 1, k, a);
+        return peak || notPeak;
     }
-
-
-//    public static boolean isSubsetPresent(int n, int k, int[] a) {
-//
-//        return solve(a, n, 0, 0, k);
-//    }
-//
-//    public static boolean solve(int[] a, int n, int i, int sum, int k) {
-//        if (i == n) {
-//            return sum == k;
-//        }
-//
-//        boolean b1 = solve(a, n, i + 1, sum, k);
-//        sum += a[i];
-//        boolean b2 = solve(a, n, i + 1, sum, k);
-//
-//        return b1 || b2;
-//    }
 }
