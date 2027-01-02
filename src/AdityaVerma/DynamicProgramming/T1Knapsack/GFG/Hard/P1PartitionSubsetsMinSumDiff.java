@@ -33,8 +33,10 @@ Constraints:
 public class P1PartitionSubsetsMinSumDiff {
     public static void main(String[] args) {
         int[] arr = {1, 6, 11, 5};
+//        int[] arr = {1, 4};
         System.out.println(minDifference(arr));
     }
+
 
     // Optimal Approach (Top Down Approach)
     // T(C) = O(n) + O(n * range) + O(range/2) == O(n * range)
@@ -72,4 +74,29 @@ public class P1PartitionSubsetsMinSumDiff {
             }
         }
     }
+
+
+    // Brute Force Approach (Recursive Approach)
+    // T(C) = O(n) + O(2^n) == O(2^n)
+    // S(C) = O(n), {Recursive Stack}
+//    public static int minDifference(int arr[]) {
+//        int n = arr.length;
+//        int range = 0;
+//        for (int num : arr) range += num;
+//        int[] minDiff = new int[1];
+//        minDiff[0] = Integer.MAX_VALUE;
+//        subsetSum(arr, n, 0, range, minDiff);
+//
+//        return minDiff[0];
+//    }
+//
+//    public static void subsetSum(int arr[], int n, int sum, int range, int[] minDiff) {
+//        if (n == 0) {
+//            minDiff[0] = Math.min(minDiff[0], Math.abs(range - 2 * sum));
+//            return;
+//        }
+//
+//        subsetSum(arr, n - 1, sum + arr[n - 1], range, minDiff);
+//        subsetSum(arr, n - 1, sum, range, minDiff);
+//    }
 }

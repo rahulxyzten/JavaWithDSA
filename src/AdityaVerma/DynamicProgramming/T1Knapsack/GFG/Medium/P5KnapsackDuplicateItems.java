@@ -54,4 +54,23 @@ public class P5KnapsackDuplicateItems {
 
         return dp[n][capacity];
     }
+
+
+    // Brute Force Approach (Recursive Approach)
+    // T(C) = O(2^n)
+    // S(C) = O(n), Recursive Stack
+//    public static int knapSack(int val[], int wt[], int capacity) {
+//        return solve(wt, val, capacity, val.length);
+//    }
+//
+//    public static int solve(int[] wt, int[] val, int weight, int n) {
+//        if (n == 0 || weight <= 0) return 0;
+//
+//        int pick = 0;
+//        if (wt[n - 1] <= weight) pick = val[n - 1] + solve(wt, val, weight - wt[n - 1], n);
+//
+//        int notPick = solve(wt, val, weight, n - 1);
+//
+//        return Math.max(pick, notPick);
+//    }
 }
